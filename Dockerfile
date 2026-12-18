@@ -13,7 +13,8 @@ RUN apk add --no-cache libc6-compat
 FROM base AS builder
 
 WORKDIR /app
-COPY pnpm-lock.yaml /app
+# package.json carries packageManager, which corepack needs to pick the pinned pnpm
+COPY package.json pnpm-lock.yaml /app/
 RUN pnpm fetch
 
 # Next.js collects completely anonymous telemetry data about general usage.
